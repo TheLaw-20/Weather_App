@@ -33,14 +33,14 @@ const ForecastCard = ({
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: theme.spacing.lg,
+    marginBottom: theme.spacing.sm,
   },
   weather: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     alignItems: 'center',
-    marginBottom: theme.spacing['2xl'],
-    marginTop: theme.spacing['3xl'],
+    marginBottom: theme.spacing.md,
+    marginTop: theme.spacing.lg,
   },
   weatherIcon: {
     width: theme.layout.imageSize.xl,
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   },
   weatherDate: {
     color: theme.colors.text,
-    fontSize: theme.typography.fontSize['5xl'],
+    fontSize: theme.typography.fontSize['4xl'],
     fontWeight: theme.typography.fontWeight.light,
   },
   tempRow: {
@@ -60,19 +60,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tempText: {
-    fontSize: theme.typography.fontSize['8xl'],
+    fontSize: theme.typography.fontSize['7xl'],
     fontWeight: theme.typography.fontWeight.semibold,
     color: theme.colors.text,
-    marginBottom: -20,
+    marginBottom: -15,
   },
   degree: {
-    fontSize: theme.typography.fontSize['6xl'],
+    fontSize: theme.typography.fontSize['5xl'],
     color: theme.colors.textFaded,
   },
   weatherStatus: {
     color: theme.colors.textTertiary,
-    fontSize: theme.typography.fontSize.base,
-    marginTop: theme.spacing.lg,
+    fontSize: theme.typography.fontSize.sm,
+    marginTop: theme.spacing.sm,
   },
 });
 

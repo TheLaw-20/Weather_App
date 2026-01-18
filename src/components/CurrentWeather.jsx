@@ -40,8 +40,8 @@ const styles = StyleSheet.create({
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: theme.spacing.lg,
-    marginTop: theme.spacing['5xl'],
+    marginBottom: theme.spacing.sm,
+    marginTop: theme.spacing.lg,
   },
   info: {
     alignItems: 'center',

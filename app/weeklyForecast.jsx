@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Header, ForecastCard, CurrentWeather, DailyForecastItem } from '../src/components';
 import { useLocation } from '../src/hooks/useLocation';
@@ -35,65 +36,68 @@ const WeeklyForecast = () => {
   }
 
   return (
-    <View style={styles.container}>
-      {/* TOP CARD */}
-      <View style={styles.miniCard}>
-        <Header
-          showBackButton
-          centerContent={
-            <View style={styles.dateRow}>
-              <Ionicons name="calendar" size={20} color={theme.colors.text} />
-              <Text style={styles.headerText}>7 days</Text>
-            </View>
-          }
-          rightIcon="options"
-        />
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        {/* TOP CARD */}
+        <View style={styles.miniCard}>
+          <Header
+            showBackButton
+            centerContent={
+              <View style={styles.dateRow}>
+                <Ionicons name="calendar" size={20} color={theme.colors.text} />
+                <Text style={styles.headerText}>7 days</Text>
+              </View>
+            }
+          />
 
-        {/* Tomorrow's Weather */}
-        <ForecastCard
-          date={getRelativeDayName(tomorrowForecast.date)}
-          highTemp={tomorrowForecast.tempMax}
-          lowTemp={tomorrowForecast.tempMin}
-          condition={`${tomorrowForecast.condition} - ${tomorrowForecast.description}`}
-          iconSource={icons.sunny}
-        />
+          {/* Tomorrow's Weather */}
+          <ForecastCard
+            date={getRelativeDayName(tomorrowForecast.date)}
+            highTemp={tomorrowForecast.tempMax}
+            lowTemp={tomorrowForecast.tempMin}
+            condition={`${tomorrowForecast.condition} - ${tomorrowForecast.description}`}
+            iconSource={icons.sunny}
+          />
 
-        {/* Additional Info */}
-        <CurrentWeather
-          windSpeed={tomorrowForecast.windSpeed}
-          humidity={tomorrowForecast.humidity}
-          chanceOfRain={tomorrowForecast.pop}
-          icons={icons}
-        />
-      </View>
-
-      {/* DAILY FORECAST LIST */}
-      <ScrollView style={styles.footer}>
-        <View style={styles.footerRow}>
-          {daily.map((day, index) => (
-            <DailyForecastItem
-              key={index}
-              day={getDayName(day.date, true)}
-              icon={day.icon}
-              condition={day.condition}
-              highTemp={day.tempMax}
-              lowTemp={day.tempMin}
-            />
-          ))}
+          {/* Additional Info */}
+          <CurrentWeather
+            windSpeed={tomorrowForecast.windSpeed}
+            humidity={tomorrowForecast.humidity}
+            chanceOfRain={tomorrowForecast.pop}
+            icons={icons}
+          />
         </View>
-      </ScrollView>
-    </View>
+
+        {/* DAILY FORECAST LIST */}
+        <ScrollView style={styles.footer} showsVerticalScrollIndicator={false}>
+          <View style={styles.footerRow}>
+            {daily.map((day, index) => (
+              <DailyForecastItem
+                key={index}
+                day={getDayName(day.date, true)}
+                icon={day.icon}
+                condition={day.condition}
+                highTemp={day.tempMax}
+                lowTemp={day.tempMin}
+              />
+            ))}
+          </View>
+        </ScrollView>
+      </View>
+    </SafeAreaView>
   );
 };
 
 export default WeeklyForecast;
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  },
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-    justifyContent: 'flex-start',
-    alignContent: 'center',
   },
   loadingText: {
     color: theme.colors.text,
@@ -102,11 +106,12 @@ const styles = StyleSheet.create({
     marginTop: theme.spacing['5xl'],
   },
   miniCard: {
-    flex: 0.9,
     backgroundColor: theme.colors.cardBackground,
     borderBottomLeftRadius: theme.borderRadius['2xl'],
     borderBottomRightRadius: theme.borderRadius['2xl'],
     padding: theme.spacing.lg,
+    paddingTop: theme.spacing.md,
+    paddingBottom: theme.spacing.md,
     width: '100%',
   },
   dateRow: {
@@ -120,8 +125,8 @@ const styles = StyleSheet.create({
     marginLeft: theme.spacing.xs,
   },
   footer: {
+    flex: 1,
     padding: theme.spacing.lg,
-    marginTop: theme.spacing.lg,
   },
   footerRow: {
     paddingBottom: theme.spacing['2xl'],

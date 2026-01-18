@@ -11,8 +11,8 @@ import theme from '../../constants/theme';
 
 const Header = ({
     title,
-    leftIcon = 'menu',
-    rightIcon = 'options',
+    leftIcon,
+    rightIcon,
     showBackButton = false,
     onLeftPress,
     onRightPress,
@@ -34,15 +34,22 @@ const Header = ({
         }
     };
 
+    // Determine if we should show left icon
+    const showLeftIcon = showBackButton || leftIcon;
+
     return (
         <View style={styles.container}>
-            <TouchableOpacity onPress={handleLeftPress} style={styles.iconButton}>
-                <Ionicons
-                    name={showBackButton ? 'chevron-back' : leftIcon}
-                    size={theme.layout.iconSize.lg}
-                    color={theme.colors.text}
-                />
-            </TouchableOpacity>
+            {showLeftIcon ? (
+                <TouchableOpacity onPress={handleLeftPress} style={styles.iconButton}>
+                    <Ionicons
+                        name={showBackButton ? 'chevron-back' : leftIcon}
+                        size={theme.layout.iconSize.lg}
+                        color={theme.colors.text}
+                    />
+                </TouchableOpacity>
+            ) : (
+                <View style={styles.iconButton} />
+            )}
 
             {centerContent ? (
                 centerContent
@@ -50,15 +57,17 @@ const Header = ({
                 <Text style={styles.title}>{title}</Text>
             )}
 
-            <TouchableOpacity onPress={handleRightPress} style={styles.iconButton}>
-                {rightIcon && (
+            {rightIcon ? (
+                <TouchableOpacity onPress={handleRightPress} style={styles.iconButton}>
                     <Ionicons
                         name={rightIcon}
                         size={theme.layout.iconSize.lg}
                         color={theme.colors.text}
                     />
-                )}
-            </TouchableOpacity>
+                </TouchableOpacity>
+            ) : (
+                <View style={styles.iconButton} />
+            )}
         </View>
     );
 };

@@ -4,7 +4,8 @@
  */
 
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, RefreshControl } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Header, LoadingSkeleton, WeatherCard, HourlyForecast } from '../src/components';
 import { useLocation } from '../src/hooks/useLocation';
@@ -45,43 +46,47 @@ export default function Home() {
   }
 
   return (
-    <View style={styles.container}>
-      {/* WEATHER CARD */}
-      <View style={styles.card}>
-        <Header
-          title={locationName}
-          leftIcon="menu"
-          rightIcon="options"
-        />
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        {/* WEATHER CARD */}
+        <View style={styles.card}>
+          <Header
+            title={locationName}
+          />
 
-        <WeatherCard
-          temperature={current.temp}
-          condition={current.condition}
-          date={current.date.toDateString()}
-          location={locationName}
-          iconSource={icons.sunny}
+          <WeatherCard
+            temperature={current.temp}
+            condition={current.condition}
+            date={current.date.toDateString()}
+            location={locationName}
+            iconSource={icons.sunny}
+          />
+        </View>
+
+        {/* TODAY SECTION */}
+        <View style={styles.today}>
+          <Text style={styles.todayText}>Today</Text>
+          <TouchableOpacity onPress={() => router.push('/weeklyForecast')}>
+            <Text style={styles.daysText}>7 days →</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* HOURLY FORECAST */}
+        <HourlyForecast
+          hourlyData={hourly}
+          activeIndex={activeIndex}
+          onSelectHour={setActiveIndex}
         />
       </View>
-
-      {/* TODAY SECTION */}
-      <View style={styles.today}>
-        <Text style={styles.todayText}>Today</Text>
-        <TouchableOpacity onPress={() => router.push('/weeklyForecast')}>
-          <Text style={styles.daysText}>7 days →</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* HOURLY FORECAST */}
-      <HourlyForecast
-        hourlyData={hourly}
-        activeIndex={activeIndex}
-        onSelectHour={setActiveIndex}
-      />
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  },
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
@@ -89,6 +94,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: theme.colors.cardBackground,
     padding: theme.spacing.lg,
+    paddingTop: theme.spacing.md,
     borderBottomLeftRadius: theme.borderRadius.xl,
     borderBottomRightRadius: theme.borderRadius.xl,
   },
